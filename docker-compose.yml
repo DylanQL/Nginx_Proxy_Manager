@@ -1,0 +1,20 @@
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+
+    # 🔗 Usa la red del host para usar la misma IP
+    network_mode: host 
+
+    # 💾 Referencia a los volúmenes persistentes
+    volumes:
+      - data:/data
+      - letsencrypt:/etc/letsencrypt
+
+      # 📦 ¡ESTA SECCIÓN FALTABA Y ES REQUERIDA!
+volumes:
+  data:
+  # Docker creará y gestionará este volumen para la base de datos y configuración
+  letsencrypt:
+  # Docker creará y gestionará este volumen para los certificados SSL
